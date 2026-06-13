@@ -1,0 +1,24 @@
+name: fbh_dev_practices
+publish_to: none
+
+environment:
+  sdk: ^3.11.5
+
+workspace:
+  - apps/*
+
+dev_dependencies:
+  lints: ^6.0.0
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    analyze:
+      description: Analyze every workspace package.
+      run: dart run melos exec -- dart analyze .
+    format:
+      description: Check formatting for workspace source files.
+      run: dart format --set-exit-if-changed apps packages
+    test:
+      description: Run tests in packages that have a test directory.
+      run: dart run melos exec --dir-exists=test -- dart test

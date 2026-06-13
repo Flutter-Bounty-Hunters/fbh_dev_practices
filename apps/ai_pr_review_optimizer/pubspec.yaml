@@ -1,10 +1,15 @@
 name: ai_pr_review_optimizer
 description: CLI app that runs an AI review of a specified GitHub PR.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+publish_to: none
+
+resolution: workspace
 
 environment:
   sdk: ^3.11.5
+
+executables:
+  review_agent: review_agent
 
 # Add regular dependencies here.
 dependencies:

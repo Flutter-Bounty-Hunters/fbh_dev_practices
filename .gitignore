@@ -1,0 +1,8 @@
+# Dart and Flutter
+.dart_tool/
+.pub/
+build/
+
+# IDEs
+.idea/
+*.iml
