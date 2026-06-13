@@ -1,0 +1,17 @@
+name: ai_pr_review_optimizer
+description: CLI app that runs an AI review of a specified GitHub PR.
+version: 1.0.0
+# repository: https://github.com/my_org/my_repo
+
+environment:
+  sdk: ^3.11.5
+
+# Add regular dependencies here.
+dependencies:
+  args: ^2.7.0
+  google_generative_ai: ^0.4.7
+  path: ^1.9.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
