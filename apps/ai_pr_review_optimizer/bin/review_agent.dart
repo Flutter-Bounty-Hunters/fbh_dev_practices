@@ -108,7 +108,7 @@ void main(List<String> args) async {
 class LocalReviewAgent {
   static final String instructionsFilePath = p.join(
     'skills',
-    'reviews',
+    'reviewing-code',
     'ai_review_prompt.md',
   );
 

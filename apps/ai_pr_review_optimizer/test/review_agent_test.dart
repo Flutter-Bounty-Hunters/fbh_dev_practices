@@ -11,7 +11,7 @@ void main() {
   final String expectedSkillPath = p.join(
     repoRoot,
     'skills',
-    'reviews',
+    'reviewing-code',
     'ai_review_prompt.md',
   );
 

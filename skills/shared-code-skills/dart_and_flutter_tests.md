@@ -1,0 +1,73 @@
+### Testing
+Every PR that modifies or adds production source code (e.g., `lib/**/*.dart`) must also include corresponding test modifications or new test files (e.g., `test/**/*_test.dart`) within the same diff. If production code changes but no test files appear in the diff, flag it as a violation.
+
+#### Test Groups and Names
+Every test group name should end with " >". Each ">" separates a category of behavior.
+
+Good:
+
+    group("Super Editor > hover cursors >", () {...});
+
+Bad:
+
+    group("Super Editor hover cursors", () {...});
+
+Group names and tests names, whenever possible, should reflect English words, rather than code
+symbol names.
+
+Good:
+
+    group("Device Configurations >", () {...});
+
+Bad:
+
+    group("DeviceConfigurations >", () {...});
+
+Good:
+
+    testWidgets("tapping on caret shows popover toolbar", (tester) async {...});
+
+Bad:
+
+    testWidgets("IOSGestureInteractor shows IOSPopoverToolbar in _onTap", (tester) async {...});
+
+#### Test Code Organization
+Place testing tools within a test suite at the bottom of the file, make them private, and order them from
+high level > low level, and first used > last used.
+
+Good:
+
+    void main() {
+      testWidgets("some test", () {});
+    }
+
+    Future<void> _pumpScaffold(WidgetTester tester) {}
+
+    Future<void> _simulateSwipe(WidgetTester tester) {}
+
+    const _cardWidth = 300.0;
+
+Bad:
+
+    void main() {
+      Future<void> pumpScaffold(WidgetTester tester) {}
+
+      Future<void> simulateSwipe(WidgetTester tester) {}
+
+      const cardWidth = 300.0;
+
+      testWidgets("some test", () {});
+    }
+
+Bad:
+
+    Future<void> _pumpScaffold(WidgetTester tester) {}
+
+    Future<void> _simulateSwipe(WidgetTester tester) {}
+
+    const _cardWidth = 300.0;
+
+    void main() {
+      testWidgets("some test", () {});
+    }
+
