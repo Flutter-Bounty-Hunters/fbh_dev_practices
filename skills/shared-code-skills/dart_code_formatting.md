@@ -34,6 +34,20 @@ Bad: "sz"
 Good: "golden"
 Bad: "g"
 
+#### No Nested Methods
+**Don't** define methods within other methods.
+
+Bad:
+```dart
+void method1() {
+  void method2() {
+    // ...
+  }
+
+  method2();
+}
+```
+
 #### High level members first
 In a file, place higher level members above lower level member. But also preserve locality so
 that low level members that are only relevant to a particular method, or group of methods, appears
