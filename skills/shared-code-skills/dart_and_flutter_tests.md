@@ -71,3 +71,15 @@ Bad:
       testWidgets("some test", () {});
     }
 
+**Don't** add Dart Docs or comments above the `main()` method, unless there is an unusual reason that
+the test suite needs critical documentation about what the entire suite is doing.
+
+Bad:
+
+    // Documentation about the test suite that mostly adds noise.
+    //
+    // The most important comments tend to belong within a given test - ideally documenting
+    // a specific line.
+    void main() {
+      testWidgets("some test", () {});
+    }
