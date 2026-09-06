@@ -97,3 +97,28 @@ class ExtractedGolden {
 
 List<ExtractedGolden> extractGoldensFromSceneBytes(Uint8List bytes) {}
 ```
+
+#### Constructors Before Properties
+Define constructors before class properties.
+
+Good:
+
+```dart
+class MyClass {
+  const MyClass();
+  
+  final String property1;
+  final int property2;
+}
+```
+
+Bad:
+
+```dart
+class MyClass {
+  final String property1;
+  final int property2;
+  
+  const MyClass();
+}
+```
