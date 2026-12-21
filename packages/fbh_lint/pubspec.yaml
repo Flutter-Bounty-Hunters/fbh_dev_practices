@@ -1,0 +1,29 @@
+name: fbh_lint
+description: Static analysis options and custom lint rules for Flutter Bounty Hunters projects.
+version: 0.1.0
+repository: https://github.com/Flutter-Bounty-Hunters/fbh_dev_practices/tree/main/packages/fbh_lint
+issue_tracker: https://github.com/Flutter-Bounty-Hunters/fbh_dev_practices/issues
+
+topics:
+  - analysis
+  - analyzer
+  - code-style
+  - lint
+  - lints
+
+environment:
+  sdk: ^3.11.5
+
+resolution: workspace
+
+dependencies:
+  # The Dart SDK constrains this package for its analysis server (Dart 3.14
+  # requires ^0.3.21), and each release pins an exact analyzer version.
+  analysis_server_plugin: ^0.3.21
+  analyzer: ^14.3.0
+
+dev_dependencies:
+  analyzer_testing: ^0.4.1
+  lints: ^6.0.0
+  test: ^1.25.0
+  test_reflective_loader: ^0.2.0
