@@ -1,0 +1,41 @@
+name: PR Validation
+
+on: [pull_request]
+
+jobs:
+  analyze_fbh_lint:
+    name: Analyze fbh_lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./packages/fbh_lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - run: dart pub get
+
+      # Enforce static analysis one directory at a time. Analyzer plugins can
+      # drop diagnostics when a single run spans multiple directories.
+      - run: dart analyze lib
+      - run: dart analyze test
+
+  test_fbh_lint:
+    name: Test fbh_lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./packages/fbh_lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - run: dart pub get
+
+      - run: dart test
