@@ -1,5 +1,5 @@
 ### Testing
-Every PR that modifies or adds production source code (e.g., `lib/**/*.dart`) must also include corresponding test modifications or new test files (e.g., `test/**/*_test.dart`) within the same diff. If production code changes but no test files appear in the diff, flag it as a violation.
+Every PR that modifies or adds production source code (e.g., `lib/**/*.dart`) must also include corresponding test modifications or new test files (e.g., `test/**/*_test.dart` or `test_goldens/**/*_test.dart`) within the same diff. If production code changes but no test files appear in the diff, flag it as a violation.
 
 #### Test Groups and Names
 Every test group name should end with " >". Each ">" separates a category of behavior.
@@ -83,3 +83,11 @@ Bad:
     void main() {
       testWidgets("some test", () {});
     }
+
+#### Widget Tests
+Use `flutter_test_robots` in all widget tests to simulate user behavior (such as typing, keyboard input, gestures, and other user interactions) rather than manually constructing low-level input events or invoking internal widget APIs directly.
+
+#### Golden Tests
+- **Directory:** Place all golden tests in a dedicated `test_goldens/` directory rather than inside `test/`.
+- **Runner:** Run and update golden tests with `golden_runner` so that local golden painting matches the GitHub Ubuntu runner environment.
+- **Galleries and timelines:** Use `flutter_test_goldens` to assemble golden galleries and timelines.
