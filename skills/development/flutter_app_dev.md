@@ -26,7 +26,7 @@ lib/
     database/
     network/
     theming/
-    widgets/
+    ui_toolkit/
 ```
 
 - **Entrypoint naming:** Name the primary entrypoint `lib/main.dart`, and prefix any additional entrypoint files with `main_` (e.g., `lib/main_gallery.dart`, `lib/main_perf.dart`).
@@ -46,7 +46,7 @@ lib/
 
 ### `lib/infrastructure/**`
 
-`lib/infrastructure/` contains **cross-cutting capabilities and shared foundations** that span multiple features—such as `database/`, `network/`, `authentication/`, `authorization/`, `theming/`, shared UI components (e.g., `widgets/` or `design_system/`), and shared domain capabilities (e.g., `users/`, `accounts/`).
+`lib/infrastructure/` contains **cross-cutting capabilities and shared foundations** that span multiple features—such as `database/`, `network/`, `authentication/`, `authorization/`, `theming/`, shared UI components (e.g., `ui_toolkit/` or `design_system/`), and shared domain capabilities (e.g., `users/`, `accounts/`).
 
 - **Organize as flat capability directories.** Give each capability its own directory directly under `lib/infrastructure/` rather than adding `high_level/` and `low_level/` wrapper folders.
 - **Dependencies:**
@@ -71,7 +71,7 @@ When deciding where new code belongs:
 
 1. **App entrypoints or root bootstrap** -> place directly in `lib/` (`main.dart`, `main_*.dart`, `app.dart`).
 2. **Code serving a single user goal** -> place in `lib/features/<feature_name>/`.
-3. **Code spanning multiple features** (network client, database, auth, theming, reusable widgets, shared domain types) -> place in `lib/infrastructure/<capability>/`.
+3. **Code spanning multiple features** (network client, database, auth, theming, reusable UI toolkit components, shared domain types) -> place in `lib/infrastructure/<capability>/`.
 4. **Feature A needs something from Feature B:**
    - Launching or embedding Feature B -> depend on Feature B's entry point.
    - Sharing types, state, logic, or UI -> extract the shared piece into `lib/infrastructure/`.
